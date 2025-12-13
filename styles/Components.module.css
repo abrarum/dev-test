@@ -1,0 +1,47 @@
+.userCard {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: white;
+  margin-bottom: 15px;
+}
+
+.characterCard {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.loadingContainer {
+  text-align: center;
+  padding: 40px;
+}
+
+.errorMessage {
+  background-color: #fee;
+  border: 1px solid #fcc;
+  padding: 15px;
+  border-radius: 4px;
+  color: #c00;
+}
+
+.btn {
+  background-color: #0070f3;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn:hover {
+  background-color: #0051cc;
+}
+
+.btn-secondary {
+  background-color: #fff;
+  color: #666;
+  border: 1px solid #ccc;
+}
