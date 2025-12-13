@@ -12,7 +12,6 @@ export default function Home() {
   const [error, setError] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
   
-  // Fetch stats - called multiple times!
   useEffect(() => {
     fetch('/api/stats')
       .then(res => res.json())
@@ -21,7 +20,6 @@ export default function Home() {
       .finally(() => setStatsLoading(false));
   }, []);
   
-  // Fetch users - first call
   useEffect(() => {
     fetch('https://jsonplaceholder.typicode.com/users')
       .then(res => res.json())
@@ -30,17 +28,14 @@ export default function Home() {
       .finally(() => setLoading1(false));
   }, []);
   
-  // Fetch users AGAIN - redundant!
   useEffect(() => {
     fetch('https://jsonplaceholder.typicode.com/users')
       .then(res => res.json())
       .then(data => {
-        // Do nothing with this data, just waste the call
         console.log('Fetched users again:', data.length);
       });
   }, []);
   
-  // Fetch characters
   useEffect(() => {
     fetch('https://rickandmortyapi.com/api/character')
       .then(res => res.json())
@@ -49,7 +44,6 @@ export default function Home() {
       .finally(() => setLoading2(false));
   }, []);
   
-  // Fetch characters AGAIN - another redundant call!
   useEffect(() => {
     fetch('https://rickandmortyapi.com/api/character')
       .then(res => res.json())
@@ -58,7 +52,6 @@ export default function Home() {
       });
   }, []);
   
-  // Fetch stats AGAIN - third time!
   useEffect(() => {
     fetch('/api/stats')
       .then(res => res.json())
@@ -71,7 +64,6 @@ export default function Home() {
     <div style={{padding: '20px', maxWidth: '1200px', margin: '0 auto'}}>
       <h1 style={{color: '#333', marginBottom: '20px', fontSize: '32px'}}>Dashboard Overview</h1>
       
-      {/* Stats Section - messy conditional rendering */}
       <div style={{backgroundColor: '#f5f5f5', padding: '20px', borderRadius: '8px', marginBottom: '30px'}}>
         <h2 style={{marginTop: '0', color: '#555'}}>Statistics</h2>
         {statsLoading ? <div style={{padding: '20px', textAlign: 'center'}}>Loading stats...</div> : stats ? <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '15px'}}>
@@ -102,7 +94,6 @@ export default function Home() {
         </div> : <div>Error loading stats</div>}
       </div>
       
-      {/* Users Section */}
       <div style={{marginBottom: '30px'}}>
         <h2 style={{color: '#333', marginBottom: '15px'}}>Recent Users</h2>
         {loading1 ? <p>Loading users...</p> : error ? <p style={{color: 'red'}}>Error: {error}</p> : users && users.length > 0 ? <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '15px'}}>{users.slice(0, 6).map((user) => <div key={user.id} style={{border: '1px solid #ddd', padding: '15px', borderRadius: '6px', backgroundColor: 'white'}}>
@@ -113,7 +104,6 @@ export default function Home() {
         </div>)}</div> : <div>No users found</div>}
       </div>
       
-      {/* Characters Section */}
       <div>
         <h2 style={{color: '#333', marginBottom: '15px'}}>Rick & Morty Characters</h2>
         {loading2 ? <div>Loading characters...</div> : characters.length > 0 ? <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '15px'}}>{characters.slice(0, 8).map(char => <div key={char.id} style={{border: '1px solid #e0e0e0', borderRadius: '8px', padding: '10px', textAlign: 'center', backgroundColor: '#fff'}}>

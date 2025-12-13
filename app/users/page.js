@@ -9,7 +9,6 @@ export default function UsersPage() {
   const [usersData, setUsersData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   
-  // Fetch users - first time
   useEffect(() => {
     setLoading(true);
     fetch('https://jsonplaceholder.typicode.com/users')
@@ -24,7 +23,6 @@ export default function UsersPage() {
       });
   }, []);
   
-  // Fetch users AGAIN - duplicate call!
   useEffect(() => {
     fetch('https://jsonplaceholder.typicode.com/users')
       .then(res => res.json())
@@ -34,7 +32,6 @@ export default function UsersPage() {
       });
   }, []);
   
-  // Another fetch on every render - very inefficient!
   useEffect(() => {
     fetch('https://jsonplaceholder.typicode.com/users')
       .then(res => res.json())

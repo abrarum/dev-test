@@ -15,13 +15,11 @@ export default function SettingsPage() {
   const [saveMessage, setSaveMessage] = useState('');
   const [settingsData, setSettingsData] = useState(null);
   
-  // Fetch settings on mount
   useEffect(() => {
     fetch('/api/settings')
       .then(res => res.json())
       .then(data => {
         setSettings(data);
-        // Set individual state values - messy state management!
         setTheme(data.theme);
         setNotifications(data.notifications);
         setEmailUpdates(data.emailUpdates);
@@ -36,7 +34,6 @@ export default function SettingsPage() {
       });
   }, []);
   
-  // Fetch settings AGAIN - redundant!
   useEffect(() => {
     fetch('/api/settings')
       .then(res => res.json())
@@ -45,7 +42,6 @@ export default function SettingsPage() {
       });
   }, []);
   
-  // Fetch settings on every render - very inefficient!
   useEffect(() => {
     fetch('/api/settings')
       .then(res => res.json())
@@ -54,7 +50,6 @@ export default function SettingsPage() {
       });
   });
   
-  // Messy save handler - doesn't actually persist changes!
   const handleSave = () => {
     const newSettings = {
       theme: theme,
@@ -75,7 +70,6 @@ export default function SettingsPage() {
     .then(res => res.json())
     .then(data => {
       setSaveMessage('Settings saved successfully!');
-      // Message disappears after 3 seconds
       setTimeout(() => {
         setSaveMessage('');
       }, 3000);
@@ -85,7 +79,6 @@ export default function SettingsPage() {
     });
   };
   
-  // Individual handlers for each setting - could be refactored into one
   const handleThemeChange = (e) => {
     setTheme(e.target.value);
   };
@@ -151,7 +144,6 @@ export default function SettingsPage() {
         )}
         
         <div style={{backgroundColor: 'white', border: '1px solid #ddd', borderRadius: '8px', padding: '30px', boxShadow: '0 2px 6px rgba(0,0,0,0.05)'}}>
-          {/* Theme Setting */}
           <div style={{marginBottom: '25px', paddingBottom: '25px', borderBottom: '1px solid #eee'}}>
             <label style={{display: 'block', marginBottom: '8px', color: '#333', fontSize: '16px', fontWeight: '500'}}>
               Theme
@@ -174,7 +166,6 @@ export default function SettingsPage() {
             </select>
           </div>
           
-          {/* Notifications Setting */}
           <div style={{marginBottom: '25px', paddingBottom: '25px', borderBottom: '1px solid #eee'}}>
             <label style={{display: 'flex', alignItems: 'center', cursor: 'pointer'}}>
               <input 
@@ -192,7 +183,6 @@ export default function SettingsPage() {
             </label>
           </div>
           
-          {/* Email Updates Setting */}
           <div style={{marginBottom: '25px', paddingBottom: '25px', borderBottom: '1px solid #eee'}}>
             <label style={{display: 'flex', alignItems: 'center', cursor: 'pointer'}}>
               <input 
@@ -210,7 +200,6 @@ export default function SettingsPage() {
             </label>
           </div>
           
-          {/* Language Setting */}
           <div style={{marginBottom: '25px', paddingBottom: '25px', borderBottom: '1px solid #eee'}}>
             <label style={{display: 'block', marginBottom: '8px', color: '#333', fontSize: '16px', fontWeight: '500'}}>
               Language
@@ -235,7 +224,6 @@ export default function SettingsPage() {
             </select>
           </div>
           
-          {/* Auto Refresh Setting */}
           <div style={{marginBottom: '25px', paddingBottom: '25px', borderBottom: '1px solid #eee'}}>
             <label style={{display: 'flex', alignItems: 'center', cursor: 'pointer'}}>
               <input 
@@ -253,7 +241,6 @@ export default function SettingsPage() {
             </label>
           </div>
           
-          {/* Items Per Page Setting */}
           <div style={{marginBottom: '30px'}}>
             <label style={{display: 'block', marginBottom: '8px', color: '#333', fontSize: '16px', fontWeight: '500'}}>
               Items Per Page
@@ -278,7 +265,6 @@ export default function SettingsPage() {
             </select>
           </div>
           
-          {/* Save Button */}
           <div style={{display: 'flex', gap: '10px'}}>
             <button 
               onClick={handleSave}
@@ -299,7 +285,6 @@ export default function SettingsPage() {
             </button>
             <button 
               onClick={() => {
-                // Reset to original settings - but this doesn't work properly!
                 setTheme(settings.theme);
                 setNotifications(settings.notifications);
                 setEmailUpdates(settings.emailUpdates);
@@ -322,7 +307,6 @@ export default function SettingsPage() {
           </div>
         </div>
         
-        {/* Warning about persistence */}
         <div style={{marginTop: '20px', padding: '15px', backgroundColor: '#fff3cd', border: '1px solid #ffc107', borderRadius: '6px'}}>
           <strong style={{color: '#856404'}}>Note:</strong>
           <span style={{color: '#856404', marginLeft: '8px'}}>

@@ -15,7 +15,6 @@ export default function UserDetailPage() {
   const [userData, setUserData] = useState(null);
   const [userInfo, setUserInfo] = useState(null);
   
-  // Fetch user - first call
   useEffect(() => {
     if (userId) {
       fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
@@ -31,7 +30,6 @@ export default function UserDetailPage() {
     }
   }, [userId]);
   
-  // Fetch user AGAIN - second call for the same data!
   useEffect(() => {
     if (userId) {
       fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
@@ -42,7 +40,6 @@ export default function UserDetailPage() {
     }
   }, [userId]);
   
-  // Fetch user THIRD TIME - completely redundant!
   useEffect(() => {
     if (userId) {
       fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
@@ -54,10 +51,8 @@ export default function UserDetailPage() {
     }
   }, [userId]);
   
-  // Fetch posts - should be done in parallel but done separately
   useEffect(() => {
     if (userId) {
-      // Wait a bit before fetching posts (sequential instead of parallel)
       setTimeout(() => {
         fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
           .then(res => res.json())
@@ -73,7 +68,6 @@ export default function UserDetailPage() {
     }
   }, [userId]);
   
-  // Fetch posts AGAIN - another redundant call!
   useEffect(() => {
     if (userId) {
       fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
@@ -116,7 +110,6 @@ export default function UserDetailPage() {
           </a>
         </div>
         
-        {/* User Info Section */}
         <div style={{backgroundColor: 'white', border: '1px solid #ddd', borderRadius: '8px', padding: '30px', marginBottom: '30px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)'}}>
           <h1 style={{marginTop: 0, marginBottom: '10px', color: '#333', fontSize: '32px'}}>{user.name}</h1>
           <div style={{fontSize: '16px', color: '#888', marginBottom: '20px'}}>@{user.username}</div>
@@ -162,7 +155,6 @@ export default function UserDetailPage() {
           </div>
         </div>
         
-        {/* Posts Section */}
         <div>
           <h2 style={{color: '#333', marginBottom: '20px', fontSize: '28px'}}>Posts by {user.name}</h2>
           

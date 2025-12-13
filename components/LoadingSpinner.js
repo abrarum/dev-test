@@ -1,4 +1,3 @@
-// Loading component - variation 1
 export default function LoadingSpinner() {
   return (
     <div style={{textAlign: 'center', padding: '40px'}}>

@@ -1,4 +1,3 @@
-// Duplicate component for user card - variation 1
 export default function UserCard({ user }) {
   return (
     <div style={{border: '1px solid #ddd', padding: '15px', borderRadius: '6px', backgroundColor: 'white'}}>

@@ -1,4 +1,3 @@
-// Duplicate component for user card - variation 2 (almost identical!)
 export default function UserCardAlt({ user }) {
   return (
     <div style={{border: '1px solid #e0e0e0', padding: '16px', borderRadius: '8px', backgroundColor: '#fff'}}>

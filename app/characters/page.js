@@ -9,17 +9,14 @@ export default function CharactersPage() {
   const [filter, setFilter] = useState('all');
   const [charactersData, setCharactersData] = useState([]);
   
-  // Fetch all characters on mount
   useEffect(() => {
     fetchCharacters();
   }, []);
   
-  // Re-fetch when filter changes - INEFFICIENT! Should filter client-side
   useEffect(() => {
     if (filter === 'all') {
       fetchCharacters();
     } else {
-      // Fetch from API with filter - inefficient!
       setLoading(true);
       fetch(`https://rickandmortyapi.com/api/character/?status=${filter}`)
         .then(res => res.json())
@@ -34,7 +31,6 @@ export default function CharactersPage() {
     }
   }, [filter]);
   
-  // Redundant fetch on every render!
   useEffect(() => {
     fetch('https://rickandmortyapi.com/api/character')
       .then(res => res.json())
@@ -58,7 +54,6 @@ export default function CharactersPage() {
       });
   }
   
-  // Messy filter handler - could be much simpler
   const handleFilterChange = (newFilter) => {
     if (newFilter === 'alive') {
       setFilter('alive');
@@ -79,7 +74,6 @@ export default function CharactersPage() {
           Explore characters from the Rick and Morty universe
         </p>
         
-        {/* Filter Buttons - messy inline styles */}
         <div style={{marginBottom: '25px', display: 'flex', gap: '10px', flexWrap: 'wrap'}}>
           <button 
             onClick={() => handleFilterChange('all')}
@@ -143,7 +137,6 @@ export default function CharactersPage() {
           </button>
         </div>
         
-        {/* Loading and Error States - messy conditionals */}
         {loading ? (
           <div style={{textAlign: 'center', padding: '60px', backgroundColor: '#f9f9f9', borderRadius: '8px'}}>
             <div style={{fontSize: '20px', color: '#666'}}>Loading characters...</div>
@@ -156,7 +149,6 @@ export default function CharactersPage() {
         ) : characters && characters.length > 0 ? (
           <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '20px'}}>
             {characters.map((character) => {
-              // Messy status color logic - could be in a helper function
               let statusColor;
               if (character.status === 'Alive') {
                 statusColor = '#00b300';
