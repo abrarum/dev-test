@@ -1,0 +1,148 @@
+/* Container */
+.container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Page title and description */
+.pageTitle {
+  color: #333;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.pageDescription {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+/* Filter buttons */
+.filterButtons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.filterButton {
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Specific filter types */
+.filterAll, .filterAlive, .filterDead, .filterUnknown {
+  border: 1px solid #ccc;
+  background-color: white;
+  color: #333;
+}
+
+/* Active state */
+.active {
+  font-weight: bold;
+  color: white;
+}
+
+.filterAll.active {
+  background-color: #0070f3;
+  border: 2px solid #0070f3;
+}
+
+.filterAlive.active {
+  background-color: #00b300;
+  border: 2px solid #00b300;
+}
+
+.filterDead.active {
+  background-color: #cc0000;
+  border: 2px solid #cc0000;
+}
+
+.filterUnknown.active {
+  background-color: #999;
+  border: 2px solid #999;
+}
+
+/* Characters grid */
+.charactersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Character Card */
+.characterCard {
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.characterCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.characterImage {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.characterContent {
+  padding: 15px;
+}
+
+.characterName {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: #333;
+  line-height: 1.2;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.characterMeta {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+/* Loading, error, no characters */
+.loading, .error, .noCharacters {
+  text-align: center;
+  padding: 60px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  font-size: 18px;
+  color: #666;
+  margin: 0;
+}
+
+.error {
+  background-color: #ffeeee;
+  border: 1px solid #ffcccc;
+  color: #990000;
+  padding: 20px;
+}
+
+.error h3 {
+  color: #cc0000;
+  margin-top: 0;
+}

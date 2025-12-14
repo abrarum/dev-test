@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import { fetchUserById } from '../../../utils/api';
+import styles from '../../../styles/Userdetail.module.css';
 
 export default function UserDetailPage() {
   const params = useParams();
@@ -12,76 +14,43 @@ export default function UserDetailPage() {
   const [loading, setLoading] = useState(true);
   const [postsLoading, setPostsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [userData, setUserData] = useState(null);
-  const [userInfo, setUserInfo] = useState(null);
   
   useEffect(() => {
     if (userId) {
-      fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
-        .then(res => res.json())
-        .then(data => {
-          setUser(data);
-          setLoading(false);
-        })
-        .catch(err => {
-          setError(err.message);
-          setLoading(false);
-        });
+
+      fetchUserById(userId)
+      .then((data) => {
+        setUser(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
     }
   }, [userId]);
   
   useEffect(() => {
-    if (userId) {
-      fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
-        .then(res => res.json())
-        .then(data => {
-          setUserData(data);
-        });
-    }
+    if (!userId) return;
+
+    setPostsLoading(true);
+    fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setPosts(data);
+        setPostsLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setPostsLoading(false);
+      });
   }, [userId]);
   
-  useEffect(() => {
-    if (userId) {
-      fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
-        .then(res => res.json())
-        .then(data => {
-          setUserInfo(data);
-          console.log('Fetched user third time:', data.name);
-        });
-    }
-  }, [userId]);
-  
-  useEffect(() => {
-    if (userId) {
-      setTimeout(() => {
-        fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
-          .then(res => res.json())
-          .then(data => {
-            setPosts(data);
-            setPostsLoading(false);
-          })
-          .catch(err => {
-            setError(err.message);
-            setPostsLoading(false);
-          });
-      }, 100);
-    }
-  }, [userId]);
-  
-  useEffect(() => {
-    if (userId) {
-      fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
-        .then(res => res.json())
-        .then(data => {
-          console.log('Fetched posts again:', data.length);
-        });
-    }
-  }, [userId]);
 
   if (loading) {
     return (
       <div style={{padding: '40px', textAlign: 'center'}}>
-        <div style={{fontSize: '20px', color: '#666'}}>Loading user...</div>
+        <div  className={styles.loading}>Loading user...</div>
       </div>
     );
   }
@@ -98,99 +67,72 @@ export default function UserDetailPage() {
   }
 
   if (!user) {
-    return <div style={{padding: '40px', textAlign: 'center'}}>User not found</div>;
+    return <div  className={styles.loading}>User not found</div>;
   }
 
   return (
-    <div style={{padding: '20px'}}>
-      <div style={{maxWidth: '1200px', margin: '0 auto'}}>
-        <div style={{marginBottom: '20px'}}>
-          <a href="/users" style={{color: '#0070f3', textDecoration: 'none', fontSize: '14px'}}>
-            ← Back to Users
-          </a>
+    <div className={styles.container}>
+      <div className={styles.innerContainer}>
+        <div>
+          <a href="/users" className={styles.backLink}>← Back to Users</a>
         </div>
-        
-        <div style={{backgroundColor: 'white', border: '1px solid #ddd', borderRadius: '8px', padding: '30px', marginBottom: '30px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)'}}>
-          <h1 style={{marginTop: 0, marginBottom: '10px', color: '#333', fontSize: '32px'}}>{user.name}</h1>
-          <div style={{fontSize: '16px', color: '#888', marginBottom: '20px'}}>@{user.username}</div>
-          
-          <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px'}}>
+
+        <div className={styles.userCard}>
+          <h1 className={styles.userName}>{user.name}</h1>
+          <div className={styles.userUsername}>@{user.username}</div>
+
+          <div className={styles.userGrid}>
             <div>
-              <h3 style={{fontSize: '14px', color: '#666', marginBottom: '8px', textTransform: 'uppercase'}}>Contact Information</h3>
-              <div style={{marginBottom: '8px'}}>
-                <strong style={{color: '#333'}}>Email:</strong>
-                <div style={{color: '#666'}}>{user.email}</div>
+              <h3 className={styles.sectionTitle}>Contact Information</h3>
+              <div className={styles.infoItem}>
+                <strong>Email:</strong>
+                <div className={styles.infoText}>{user.email}</div>
               </div>
-              <div style={{marginBottom: '8px'}}>
-                <strong style={{color: '#333'}}>Phone:</strong>
-                <div style={{color: '#666'}}>{user.phone}</div>
+              <div className={styles.infoItem}>
+                <strong>Phone:</strong>
+                <div className={styles.infoText}>{user.phone}</div>
               </div>
-              <div style={{marginBottom: '8px'}}>
-                <strong style={{color: '#333'}}>Website:</strong>
-                <div style={{color: '#666'}}>{user.website}</div>
+              <div className={styles.infoItem}>
+                <strong>Website:</strong>
+                <div className={styles.infoText}>{user.website}</div>
               </div>
             </div>
-            
+
             <div>
-              <h3 style={{fontSize: '14px', color: '#666', marginBottom: '8px', textTransform: 'uppercase'}}>Address</h3>
-              <div style={{color: '#666', lineHeight: '1.6'}}>
+              <h3 className={styles.sectionTitle}>Address</h3>
+              <div className={styles.infoText}>
                 {user.address.street}, {user.address.suite}<br />
                 {user.address.city}, {user.address.zipcode}<br />
                 Geo: {user.address.geo.lat}, {user.address.geo.lng}
               </div>
             </div>
           </div>
-          
-          <div style={{borderTop: '1px solid #eee', paddingTop: '20px'}}>
-            <h3 style={{fontSize: '14px', color: '#666', marginBottom: '8px', textTransform: 'uppercase'}}>Company</h3>
-            <div style={{marginBottom: '5px'}}>
-              <strong style={{color: '#333', fontSize: '18px'}}>{user.company.name}</strong>
-            </div>
-            <div style={{color: '#666', fontStyle: 'italic', marginBottom: '5px'}}>
-              &ldquo;{user.company.catchPhrase}&rdquo;
-            </div>
-            <div style={{color: '#888', fontSize: '14px'}}>
-              {user.company.bs}
-            </div>
+
+          <div className={styles.companySection}>
+            <h3 className={styles.sectionTitle}>Company</h3>
+            <div className={styles.companyName}>{user.company.name}</div>
+            <div className={styles.companyPhrase}>&ldquo;{user.company.catchPhrase}&rdquo;</div>
+            <div className={styles.companyBs}>{user.company.bs}</div>
           </div>
         </div>
-        
+
         <div>
-          <h2 style={{color: '#333', marginBottom: '20px', fontSize: '28px'}}>Posts by {user.name}</h2>
-          
+          <h2 className={styles.postsTitle}>Posts by {user.name}</h2>
+
           {postsLoading ? (
-            <div style={{textAlign: 'center', padding: '40px', backgroundColor: '#f5f5f5', borderRadius: '8px'}}>
-              <div style={{fontSize: '16px', color: '#666'}}>Loading posts...</div>
-            </div>
+            <div className={styles.loading}>Loading posts...</div>
           ) : posts.length > 0 ? (
-            <div style={{display: 'grid', gap: '15px'}}>
+            <div className={styles.postsGrid}>
               {posts.map((post) => (
-                <div 
-                  key={post.id} 
-                  style={{
-                    backgroundColor: 'white',
-                    border: '1px solid #e0e0e0',
-                    borderRadius: '6px',
-                    padding: '20px',
-                    boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
-                  }}
-                >
-                  <h3 style={{marginTop: 0, marginBottom: '10px', color: '#333', fontSize: '20px'}}>
-                    {post.title}
-                  </h3>
-                  <p style={{margin: 0, color: '#666', lineHeight: '1.6', fontSize: '15px'}}>
-                    {post.body}
-                  </p>
-                  <div style={{marginTop: '10px', fontSize: '13px', color: '#999'}}>
-                    Post ID: {post.id}
-                  </div>
+                <div key={post.id} className={styles.postCard}>
+                  <h3 className={styles.postTitle}>{post.title}</h3>
+                  <p className={styles.postBody}>{post.body}</p>
+                  <div className={styles.postId}>Post ID: {post.id}</div>
                 </div>
               ))}
             </div>
           ) : (
-            <div style={{textAlign: 'center', padding: '40px', backgroundColor: '#f5f5f5', borderRadius: '8px'}}>
-              <p style={{fontSize: '16px', color: '#666', margin: 0}}>No posts found for this user</p>
-            </div>
+            <div className={styles.noPosts}>No posts found for this user</div>
           )}
         </div>
       </div>
