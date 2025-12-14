@@ -4,16 +4,16 @@ export const fetchUsers = async () => {
   return data;
 }
 
-export const fetch_users_alt = async () => {
-  const res = await fetch('https://jsonplaceholder.typicode.com/users');
-  const json = await res.json();
-  return json;
+export const fetchUserById = async (userid) => {
+  const response = await fetch(`https://jsonplaceholder.typicode.com/users/${userid}`);
+  const data = await response.json();
+  return data;
 }
 
-export function GetUsers() {
-  return fetch('https://jsonplaceholder.typicode.com/users')
-    .then(r => r.json())
-    .then(d => d);
+export const fetchStats = async () => {
+  const response = await fetch('/api/stats');
+  const data = await response.json();
+  return data;
 }
 
 export const formatUserName = (user) => {
@@ -53,12 +53,6 @@ export const checkUserStatus = (user) => {
   } else {
     return false;
   }
-}
-
-export const getCharacters = () => {
-  return fetch('https://rickandmortyapi.com/api/character')
-    .then(response => response.json())
-    .then(data => data.results);
 }
 
 export const fetchCharacters = async () => {

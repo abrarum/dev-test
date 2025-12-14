@@ -1,0 +1,119 @@
+.container {
+  padding: 20px;
+}
+
+.innerContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pageTitle {
+  color: #333;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.pageDescription {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #666;
+}
+
+.error {
+  background-color: #fee;
+  border: 1px solid #fcc;
+  padding: 15px;
+  border-radius: 4px;
+  color: #c00;
+}
+
+.usersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.userCard {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s;
+}
+
+.userCard:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.userHeader {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.userName {
+  margin: 0 0 5px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.userUsername {
+  font-size: 14px;
+  color: #888;
+}
+
+.userInfo {
+  margin-bottom: 8px;
+}
+
+.userInfoItem {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.userCompany {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.userCompanyName {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.userCompanyPhrase {
+  font-size: 12px;
+  color: #888;
+  font-style: italic;
+}
+
+.userLink {
+  display: inline-block;
+  background-color: #0070f3;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+.noUsers {
+  text-align: center;
+  padding: 40px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  font-size: 18px;
+  color: #666;
+}
