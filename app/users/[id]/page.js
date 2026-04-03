@@ -2,88 +2,43 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import { fetchUser, fetchUserPosts } from '../../../utils/api';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 
 export default function UserDetailPage() {
   const params = useParams();
   const userId = params.id;
-  
+
   const [user, setUser] = useState(null);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [postsLoading, setPostsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [userData, setUserData] = useState(null);
-  const [userInfo, setUserInfo] = useState(null);
-  
+
+  // Fetch user and posts in parallel
   useEffect(() => {
-    if (userId) {
-      fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
-        .then(res => res.json())
-        .then(data => {
-          setUser(data);
-          setLoading(false);
-        })
-        .catch(err => {
-          setError(err.message);
-          setLoading(false);
-        });
-    }
-  }, [userId]);
-  
-  useEffect(() => {
-    if (userId) {
-      fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
-        .then(res => res.json())
-        .then(data => {
-          setUserData(data);
-        });
-    }
-  }, [userId]);
-  
-  useEffect(() => {
-    if (userId) {
-      fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
-        .then(res => res.json())
-        .then(data => {
-          setUserInfo(data);
-          console.log('Fetched user third time:', data.name);
-        });
-    }
-  }, [userId]);
-  
-  useEffect(() => {
-    if (userId) {
-      setTimeout(() => {
-        fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
-          .then(res => res.json())
-          .then(data => {
-            setPosts(data);
-            setPostsLoading(false);
-          })
-          .catch(err => {
-            setError(err.message);
-            setPostsLoading(false);
-          });
-      }, 100);
-    }
-  }, [userId]);
-  
-  useEffect(() => {
-    if (userId) {
-      fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)
-        .then(res => res.json())
-        .then(data => {
-          console.log('Fetched posts again:', data.length);
-        });
-    }
+    if (!userId) return;
+
+    const loadUserData = async () => {
+      try {
+        const [userData, postsData] = await Promise.all([
+          fetchUser(userId),
+          fetchUserPosts(userId)
+        ]);
+
+        setUser(userData);
+        setPosts(postsData);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadUserData();
   }, [userId]);
 
   if (loading) {
-    return (
-      <div style={{padding: '40px', textAlign: 'center'}}>
-        <div style={{fontSize: '20px', color: '#666'}}>Loading user...</div>
-      </div>
-    );
+    return <LoadingSpinner message="Loading user details..." />;
   }
 
   if (error) {
@@ -109,11 +64,12 @@ export default function UserDetailPage() {
             ← Back to Users
           </a>
         </div>
-        
+
+        {/* User Details Card */}
         <div style={{backgroundColor: 'white', border: '1px solid #ddd', borderRadius: '8px', padding: '30px', marginBottom: '30px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)'}}>
           <h1 style={{marginTop: 0, marginBottom: '10px', color: '#333', fontSize: '32px'}}>{user.name}</h1>
           <div style={{fontSize: '16px', color: '#888', marginBottom: '20px'}}>@{user.username}</div>
-          
+
           <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px'}}>
             <div>
               <h3 style={{fontSize: '14px', color: '#666', marginBottom: '8px', textTransform: 'uppercase'}}>Contact Information</h3>
@@ -130,7 +86,7 @@ export default function UserDetailPage() {
                 <div style={{color: '#666'}}>{user.website}</div>
               </div>
             </div>
-            
+
             <div>
               <h3 style={{fontSize: '14px', color: '#666', marginBottom: '8px', textTransform: 'uppercase'}}>Address</h3>
               <div style={{color: '#666', lineHeight: '1.6'}}>
@@ -140,7 +96,7 @@ export default function UserDetailPage() {
               </div>
             </div>
           </div>
-          
+
           <div style={{borderTop: '1px solid #eee', paddingTop: '20px'}}>
             <h3 style={{fontSize: '14px', color: '#666', marginBottom: '8px', textTransform: 'uppercase'}}>Company</h3>
             <div style={{marginBottom: '5px'}}>
@@ -154,19 +110,16 @@ export default function UserDetailPage() {
             </div>
           </div>
         </div>
-        
+
+        {/* Posts Section */}
         <div>
           <h2 style={{color: '#333', marginBottom: '20px', fontSize: '28px'}}>Posts by {user.name}</h2>
-          
-          {postsLoading ? (
-            <div style={{textAlign: 'center', padding: '40px', backgroundColor: '#f5f5f5', borderRadius: '8px'}}>
-              <div style={{fontSize: '16px', color: '#666'}}>Loading posts...</div>
-            </div>
-          ) : posts.length > 0 ? (
+
+          {posts.length > 0 ? (
             <div style={{display: 'grid', gap: '15px'}}>
               {posts.map((post) => (
-                <div 
-                  key={post.id} 
+                <div
+                  key={post.id}
                   style={{
                     backgroundColor: 'white',
                     border: '1px solid #e0e0e0',

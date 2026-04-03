@@ -1,70 +1,53 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import { fetchCharacters } from '../../utils/api';
+import CharacterCard from '../../components/CharacterCard';
+import FilterButton from '../../components/FilterButton';
+import LoadingSpinner from '../../components/LoadingSpinner';
 
 export default function CharactersPage() {
-  const [characters, setCharacters] = useState([]);
+  const [allCharacters, setAllCharacters] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState('all');
-  const [charactersData, setCharactersData] = useState([]);
-  
+
+  // Fetch all characters once on mount
   useEffect(() => {
-    fetchCharacters();
-  }, []);
-  
-  useEffect(() => {
-    if (filter === 'all') {
-      fetchCharacters();
-    } else {
-      setLoading(true);
-      fetch(`https://rickandmortyapi.com/api/character/?status=${filter}`)
-        .then(res => res.json())
-        .then(data => {
-          setCharacters(data.results || []);
-          setLoading(false);
-        })
-        .catch(err => {
-          setError(err.message);
-          setLoading(false);
-        });
-    }
-  }, [filter]);
-  
-  useEffect(() => {
-    fetch('https://rickandmortyapi.com/api/character')
-      .then(res => res.json())
-      .then(data => {
-        setCharactersData(data.results);
-      });
-  });
-  
-  function fetchCharacters() {
-    setLoading(true);
-    setError(null);
-    fetch('https://rickandmortyapi.com/api/character')
-      .then(res => res.json())
-      .then(data => {
-        setCharacters(data.results || []);
-        setLoading(false);
-      })
-      .catch(err => {
+    const loadCharacters = async () => {
+      try {
+        const data = await fetchCharacters();
+        setAllCharacters(data);
+      } catch (err) {
         setError(err.message);
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+
+    loadCharacters();
+  }, []);
+
+  // Client-side filtering for instant response on small datasets
+  const filteredCharacters = useMemo(() => {
+    if (filter === 'all') return allCharacters;
+    return allCharacters.filter(char => char.status.toLowerCase() === filter);
+  }, [allCharacters, filter]);
+
+  if (loading) {
+    return <LoadingSpinner message="Loading characters..." />;
   }
-  
-  const handleFilterChange = (newFilter) => {
-    if (newFilter === 'alive') {
-      setFilter('alive');
-    } else if (newFilter === 'dead') {
-      setFilter('dead');
-    } else if (newFilter === 'unknown') {
-      setFilter('unknown');
-    } else {
-      setFilter('all');
-    }
-  };
+
+  if (error) {
+    return (
+      <div style={{padding: '40px'}}>
+        <div style={{backgroundColor: '#ffeeee', border: '1px solid #ffcccc', padding: '20px', borderRadius: '6px'}}>
+          <h3 style={{color: '#cc0000', marginTop: 0}}>Error Loading Characters</h3>
+          <p style={{color: '#990000', margin: 0}}>{error}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div style={{padding: '20px'}}>
@@ -73,154 +56,44 @@ export default function CharactersPage() {
         <p style={{color: '#666', marginBottom: '30px', fontSize: '16px'}}>
           Explore characters from the Rick and Morty universe
         </p>
-        
+
+        {/* Filter Buttons */}
         <div style={{marginBottom: '25px', display: 'flex', gap: '10px', flexWrap: 'wrap'}}>
-          <button 
-            onClick={() => handleFilterChange('all')}
-            style={{
-              padding: '10px 20px',
-              fontSize: '14px',
-              borderRadius: '6px',
-              border: filter === 'all' ? '2px solid #0070f3' : '1px solid #ccc',
-              backgroundColor: filter === 'all' ? '#0070f3' : 'white',
-              color: filter === 'all' ? 'white' : '#333',
-              cursor: 'pointer',
-              fontWeight: filter === 'all' ? 'bold' : 'normal'
-            }}
-          >
-            All Characters
-          </button>
-          <button 
-            onClick={() => handleFilterChange('alive')}
-            style={{
-              padding: '10px 20px',
-              fontSize: '14px',
-              borderRadius: '6px',
-              border: filter === 'alive' ? '2px solid #00b300' : '1px solid #ccc',
-              backgroundColor: filter === 'alive' ? '#00b300' : 'white',
-              color: filter === 'alive' ? 'white' : '#333',
-              cursor: 'pointer',
-              fontWeight: filter === 'alive' ? 'bold' : 'normal'
-            }}
-          >
-            Alive
-          </button>
-          <button 
-            onClick={() => handleFilterChange('dead')}
-            style={{
-              padding: '10px 20px',
-              fontSize: '14px',
-              borderRadius: '6px',
-              border: filter === 'dead' ? '2px solid #cc0000' : '1px solid #ccc',
-              backgroundColor: filter === 'dead' ? '#cc0000' : 'white',
-              color: filter === 'dead' ? 'white' : '#333',
-              cursor: 'pointer',
-              fontWeight: filter === 'dead' ? 'bold' : 'normal'
-            }}
-          >
-            Dead
-          </button>
-          <button 
-            onClick={() => handleFilterChange('unknown')}
-            style={{
-              padding: '10px 20px',
-              fontSize: '14px',
-              borderRadius: '6px',
-              border: filter === 'unknown' ? '2px solid #999' : '1px solid #ccc',
-              backgroundColor: filter === 'unknown' ? '#999' : 'white',
-              color: filter === 'unknown' ? 'white' : '#333',
-              cursor: 'pointer',
-              fontWeight: filter === 'unknown' ? 'bold' : 'normal'
-            }}
-          >
-            Unknown
-          </button>
+          <FilterButton
+            label="All Characters"
+            value="all"
+            currentFilter={filter}
+            onClick={setFilter}
+          />
+          <FilterButton
+            label="Alive"
+            value="alive"
+            currentFilter={filter}
+            onClick={setFilter}
+            color="#00b300"
+          />
+          <FilterButton
+            label="Dead"
+            value="dead"
+            currentFilter={filter}
+            onClick={setFilter}
+            color="#cc0000"
+          />
+          <FilterButton
+            label="Unknown"
+            value="unknown"
+            currentFilter={filter}
+            onClick={setFilter}
+            color="#999"
+          />
         </div>
-        
-        {loading ? (
-          <div style={{textAlign: 'center', padding: '60px', backgroundColor: '#f9f9f9', borderRadius: '8px'}}>
-            <div style={{fontSize: '20px', color: '#666'}}>Loading characters...</div>
-          </div>
-        ) : error ? (
-          <div style={{backgroundColor: '#ffeeee', border: '1px solid #ffcccc', padding: '20px', borderRadius: '6px'}}>
-            <h3 style={{color: '#cc0000', marginTop: 0}}>Error Loading Characters</h3>
-            <p style={{color: '#990000', margin: 0}}>{error}</p>
-          </div>
-        ) : characters && characters.length > 0 ? (
+
+        {/* Characters Grid */}
+        {filteredCharacters.length > 0 ? (
           <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '20px'}}>
-            {characters.map((character) => {
-              let statusColor;
-              if (character.status === 'Alive') {
-                statusColor = '#00b300';
-              } else if (character.status === 'Dead') {
-                statusColor = '#cc0000';
-              } else {
-                statusColor = '#999';
-              }
-              
-              return (
-                <div 
-                  key={character.id}
-                  style={{
-                    backgroundColor: 'white',
-                    border: '1px solid #e0e0e0',
-                    borderRadius: '10px',
-                    overflow: 'hidden',
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
-                    transition: 'transform 0.2s, box-shadow 0.2s'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-4px)';
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = '0 2px 6px rgba(0,0,0,0.08)';
-                  }}
-                >
-                  <img 
-                    src={character.image} 
-                    alt={character.name}
-                    style={{width: '100%', height: '220px', objectFit: 'cover'}}
-                  />
-                  <div style={{padding: '15px'}}>
-                    <h3 style={{margin: '0 0 8px 0', fontSize: '18px', color: '#333', lineHeight: '1.2'}}>
-                      {character.name}
-                    </h3>
-                    <div style={{marginBottom: '6px'}}>
-                      <span style={{
-                        display: 'inline-block',
-                        padding: '3px 8px',
-                        borderRadius: '4px',
-                        fontSize: '12px',
-                        fontWeight: 'bold',
-                        color: 'white',
-                        backgroundColor: statusColor
-                      }}>
-                        {character.status}
-                      </span>
-                    </div>
-                    <div style={{fontSize: '13px', color: '#666', marginBottom: '4px'}}>
-                      <strong>Species:</strong> {character.species}
-                    </div>
-                    {character.type ? (
-                      <div style={{fontSize: '13px', color: '#666', marginBottom: '4px'}}>
-                        <strong>Type:</strong> {character.type}
-                      </div>
-                    ) : null}
-                    <div style={{fontSize: '13px', color: '#666', marginBottom: '4px'}}>
-                      <strong>Gender:</strong> {character.gender}
-                    </div>
-                    <div style={{fontSize: '13px', color: '#666', marginBottom: '4px'}}>
-                      <strong>Origin:</strong> {character.origin.name}
-                    </div>
-                    <div style={{fontSize: '13px', color: '#666'}}>
-                      <strong>Location:</strong> {character.location.name}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {filteredCharacters.map((character) => (
+              <CharacterCard key={character.id} character={character} />
+            ))}
           </div>
         ) : (
           <div style={{textAlign: 'center', padding: '60px', backgroundColor: '#f9f9f9', borderRadius: '8px'}}>
